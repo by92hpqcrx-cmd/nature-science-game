@@ -13,7 +13,7 @@ const stamp=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
 const gameId=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
 const getUnits=()=> $('subject').value==='math'?mathUnits:units;
 const shuffle=ar=>{const a=[...ar];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-function show(id){['setup','game','finished','tabletHost','examHost'].forEach(k=>$(k).classList.toggle('hidden',k!==id));}
+function show(id){['setup','game','finished','tabletHost','examHost'].forEach(k=>$(k).classList.toggle('hidden',k!==id));document.body.classList.toggle('kingCompetitionActive',id==='game'&&mode==='competition');scheduleKingFit();}
 const activityPicks={science:new Set(Object.keys(units)),math:new Set(Object.keys(mathUnits))};
 const expandedUnits={science:new Set(),math:new Set()};
 const unitTitles={'01':'第一單元・動物世界','02':'第二單元・探索聲光世界','03':'第三單元・神祕的天空','04':'第四單元・燃燒與生鏽','9':'第九單元・乘法','10':'第十單元・平面圖形'};
@@ -49,6 +49,21 @@ function renderPlayers(){
  $('playerPick').classList.toggle('hidden',['tablet','exam'].includes(mode));
  $('tabletClassHint').classList.toggle('hidden',!['tablet','exam'].includes(mode));
  $('playerPick').replaceChildren();
+ $('playerPick').classList.toggle('competitionPick',mode==='competition');
+ if(mode==='competition'){
+  const pool=[...new Map(eligible.map(s=>[String(s.id),s])).values()];
+  const random=document.createElement('button');random.type='button';random.className='randomFour';random.textContent='🎲 隨機選四人';random.disabled=pool.length<4;
+  random.onclick=()=>{selected=shuffle(pool).slice(0,4).map(s=>String(s.id));renderPlayers()};
+  $('playerPick').append(random);
+  const row=document.createElement('div');row.className='fourPlayerRow';
+  for(let i=0;i<4;i++){
+   const label=document.createElement('label');label.textContent='玩家 '+(i+1);
+   const sel=document.createElement('select');sel.setAttribute('aria-label','玩家 '+(i+1));sel.append(new Option('請選學生',''));
+   for(const st of pool){const id=String(st.id);const opt=new Option(st.no+' 號 '+st.name,id);opt.disabled=selected.includes(id)&&selected[i]!==id;sel.append(opt)}
+   sel.value=selected[i]||'';sel.onchange=()=>{const slots=Array.from(row.querySelectorAll('select'),x=>x.value);selected=slots.filter(Boolean);renderPlayers()};label.append(sel);row.append(label)
+  }
+  $('playerPick').append(row);return;
+ }
  for(const s of eligible){
   const b=document.createElement('button');b.type='button';b.className='student'+(selected.includes(String(s.id))?' selected':'');
   const img=s.avatar?'<img src="'+safe(s.avatar)+'" alt="">':'<span>👩‍🎓</span>';
@@ -245,8 +260,23 @@ async function toggleKingFullscreen(){
 $('fullBtn').onclick=toggleKingFullscreen;
 $('tabletFullBtn').onclick=toggleKingFullscreen;
 document.addEventListener('fullscreenchange',()=>{
+ $('fullBtn').textContent=document.fullscreenElement?'↙ 退出全螢幕':'⛶ 全螢幕';
  const inside=document.fullscreenElement===$('tabletHost');
  $('tabletFullBtn').textContent=inside?'↙ 退出全螢幕':'⛶ 全螢幕';
 }); 
+let fitFrame=0;
+function scheduleKingFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitKingText)}
+function fitKingText(){
+ const active=document.fullscreenElement&&document.body.classList.contains('kingCompetitionActive');
+ const els=document.querySelectorAll('#question,#topic,#feedback,#options button,#contestants strong,#contestants small,#contestants .answerBtns button');
+ for(const el of els){el.style.removeProperty('font-size');if(!active||!el.clientWidth||!el.clientHeight)continue;
+ const initial=parseFloat(getComputedStyle(el).fontSize)||20;let lo=6,hi=initial;
+ for(let i=0;i<10;i++){const mid=(lo+hi)/2;el.style.fontSize=mid+'px';if(el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1)lo=mid;else hi=mid}
+ el.style.fontSize=lo+'px';
+ }
+}
+window.addEventListener('resize',scheduleKingFit);
+document.addEventListener('fullscreenchange',scheduleKingFit);
+new MutationObserver(scheduleKingFit).observe($('game'),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
 refreshUnits();setMode('practice');
 })();

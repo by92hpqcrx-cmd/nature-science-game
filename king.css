@@ -119,3 +119,31 @@ body:fullscreen,body:has(#tabletHost:fullscreen){margin:0;overflow:hidden}
 #tabletHost:fullscreen .tabletRank{font-size:clamp(12px,1.35vw,21px);padding:3px}
 #tabletHost:fullscreen .rankAvatar{width:clamp(24px,5vh,52px);height:clamp(24px,5vh,52px)}
 @media(max-height:550px){#tabletHost:fullscreen .tabletHostGrid{flex-basis:115px}#tabletHost:fullscreen .rankAvatar{width:23px;height:23px}#tabletHost:fullscreen .tabletRank{gap:1px;font-size:11px}#tabletHost:fullscreen .tabletInfoLine{margin-bottom:2px}}
+
+/* 2026-12-01 competition layout */
+.competitionPick{display:flex;flex-direction:column;gap:10px}
+.randomFour{align-self:flex-start;border:2px solid #e6c270;background:#fff1bc;color:#24533e;border-radius:10px;padding:9px 16px;font-weight:900}
+.fourPlayerRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0}
+.fourPlayerRow label{min-width:0;max-width:none}.fourPlayerRow select{min-width:0;width:100%;padding:8px 4px;font-size:clamp(12px,1.7vw,17px)}
+:root:fullscreen:has(body.kingCompetitionActive),:root:fullscreen body.kingCompetitionActive{width:100%;height:100%;min-height:0;overflow:hidden;margin:0}
+:root:fullscreen body.kingCompetitionActive .shell{width:100%;height:100dvh;max-width:none;min-height:0;display:flex;flex-direction:column;margin:0;padding:clamp(4px,1vh,10px);gap:4px;overflow:hidden}
+:root:fullscreen body.kingCompetitionActive .brand{flex:0 0 auto;padding:2px 6px;gap:8px}
+:root:fullscreen body.kingCompetitionActive .brandIcon{font-size:clamp(20px,3.5vh,32px)}
+:root:fullscreen body.kingCompetitionActive .brand strong{font-size:clamp(16px,2.6vh,23px)}
+:root:fullscreen body.kingCompetitionActive .brand small{display:none}
+:root:fullscreen body.kingCompetitionActive #game{flex:1 1 0;min-height:0;display:grid;grid-template-rows:auto minmax(0,.3fr) minmax(0,1.55fr) minmax(0,2.4fr) minmax(0,1.05fr) minmax(0,1.6fr) auto;gap:clamp(3px,.8vh,10px);padding:clamp(5px,1vh,12px);border-width:clamp(4px,1vh,9px);border-radius:12px;box-shadow:none;outline:0;overflow:hidden}
+:root:fullscreen body.kingCompetitionActive #game .gameTop{font-size:clamp(13px,2.5vh,27px);flex-wrap:nowrap}
+:root:fullscreen body.kingCompetitionActive #topic,:root:fullscreen body.kingCompetitionActive #question,:root:fullscreen body.kingCompetitionActive #feedback{min-height:0;min-width:0;margin:0;overflow:hidden;overflow-wrap:anywhere;line-height:1.2;display:flex;align-items:center;justify-content:center}
+:root:fullscreen body.kingCompetitionActive #topic{font-size:clamp(12px,2.3vh,25px)}
+:root:fullscreen body.kingCompetitionActive #question{font-size:clamp(20px,min(5.8vw,6.8vh),78px)}
+:root:fullscreen body.kingCompetitionActive #feedback{font-size:clamp(14px,min(3.2vw,3.7vh),40px)}
+:root:fullscreen body.kingCompetitionActive #options{min-height:0;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(4px,1vh,12px)}
+:root:fullscreen body.kingCompetitionActive #options button{min-height:0;min-width:0;overflow:hidden;overflow-wrap:anywhere;line-height:1.2;padding:clamp(4px,1vh,12px);font-size:clamp(16px,min(4.4vw,5.8vh),64px);opacity:1}
+:root:fullscreen body.kingCompetitionActive #contestants{grid-template-columns:repeat(4,minmax(0,1fr));min-height:0;min-width:0;margin:0;gap:clamp(3px,.7vw,10px)}
+:root:fullscreen body.kingCompetitionActive .contestant{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.4fr);gap:2px;min-height:0;min-width:0;padding:clamp(3px,.7vh,8px);overflow:hidden}
+:root:fullscreen body.kingCompetitionActive .contestant strong,:root:fullscreen body.kingCompetitionActive .contestant small{display:block;min-height:0;min-width:0;margin:0;overflow:hidden;overflow-wrap:anywhere;line-height:1.15;font-size:clamp(11px,min(2.5vw,3.4vh),34px)}
+:root:fullscreen body.kingCompetitionActive .contestant small{font-size:clamp(10px,min(1.8vw,2.5vh),25px)}
+:root:fullscreen body.kingCompetitionActive .answerBtns{min-height:0;min-width:0;grid-auto-rows:minmax(0,1fr);gap:3px}
+:root:fullscreen body.kingCompetitionActive .answerBtns button{min-height:0;min-width:0;padding:0;overflow:hidden;font-size:clamp(12px,min(3vw,4vh),42px)}
+:root:fullscreen body.kingCompetitionActive .gameControls{gap:5px;flex-wrap:nowrap}
+:root:fullscreen body.kingCompetitionActive .gameControls button{margin:0;padding:clamp(4px,.8vh,10px) clamp(6px,1vw,16px);font-size:clamp(11px,2.4vh,23px);box-shadow:none}

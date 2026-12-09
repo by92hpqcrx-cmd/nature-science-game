@@ -113,6 +113,6 @@ async function quit(){
  channel=null;joined=false;show('done');$('doneMessage').textContent=completed?'已關閉競賽連線；結算成績仍保留。':'已中斷退出，本局不列入成績。';
 }
 ['studentQuit','waitQuit','playQuit','doneQuit'].forEach(k=>$(k).onclick=quit);
-setInterval(()=>{if(joined&&!leaving&&['lobby','running'].includes(phase))send({type:'heartbeat'})},5000);
+setInterval(()=>{if(joined&&!leaving&&['lobby','running'].includes(phase))send({type:'heartbeat'})},15000);
 window.addEventListener('pagehide',e=>{if(!e.persisted&&joined&&!leaving&&['lobby','running'].includes(phase))send({type:'leave'})});
 connect().catch(e=>message('連線失敗：'+e.message));

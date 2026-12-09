@@ -90,7 +90,7 @@ async function finish(){
  if(!window.opener){$('saveStatus').textContent='⚠️ 無教師連線，成績無法寫入';return}
  const players=a.map((p,i)=>({id:p.id,code:p.code,score:p.score,correct:p.correct,latency:Math.round(p.latency),place:i+1}));
  const winners=a.slice(0,3).map((p,i)=>({id:p.id,code:p.code,rank:i+1,delta:[5,3,1][i]}));
- window.opener.postMessage({kind:'fundesk-king-finish',token:game.token,gameId:game.id,mode:'tablet',subject:game.subject,questionCount:game.questions.length,activityCodes:[...new Set(game.questions.map(q=>String(q.unit)))],players,winners,winner:null},location.origin);
+ const payload={kind:'fundesk-king-finish',token:game.token,gameId:game.id,mode:'tablet',subject:game.subject,questionCount:game.questions.length,activityCodes:[...new Set(game.questions.map(q=>String(q.unit)))],players,winners,winner:null};try{localStorage.setItem('king-tablet-backup-'+game.id,JSON.stringify({...payload,token:undefined}))}catch(e){console.warn(e)}window.opener.postMessage(payload,location.origin);
 }
 async function stop(abort){
  clearInterval(tick);clearInterval(sweepTimer);clearTimeout(advanceTimer);tick=null;
@@ -109,7 +109,7 @@ async function start({classroom,questions,subject,duration,token,show}){
  const room=randomRoom(),url=new URL('./king-student.html',location.href);
  url.searchParams.set('room',room);url.searchParams.set('v','20261127-rejoin5');
  game={room,id:uuid(),code:classroom.code,label:classroom.label,students:classroom.students,questions,subject,duration,token,show,index:0,locked:false,questionId:'',deadline:0};
- members.clear();phase='lobby';show('tabletHost');sweepTimer=setInterval(()=>{if(!game||!['lobby','running'].includes(phase))return;for(const p of [...members.values()])if(Date.now()-p.lastSeen>45000)removePlayer(p.client,'rejoin')},5000);
+ members.clear();phase='lobby';show('tabletHost');sweepTimer=setInterval(()=>{if(!game||!['lobby','running'].includes(phase))return;for(const p of [...members.values()])if(Date.now()-p.lastSeen>90000)removePlayer(p.client,'rejoin')},5000);
  $('tabletHostClass').textContent=classroom.label;$('tabletQR').replaceChildren();
  $('tabletJoinURL').textContent=url.href;
  if(window.QRCode)new window.QRCode($('tabletQR'),{text:url.href,width:156,height:156});
